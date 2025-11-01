@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAMBY's Diary</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<!-- fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=DM+Serif+Text:ital@0;1&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            padding-top: 55px; /* ปรับระยะห่างด้านบนเพื่อไม่ให้เนื้อหาถูก navbar บัง */
+            background: linear-gradient(315deg, #e8ffda56 0%, #ff9ec547 100%);
+        }
+        .navbar {
+            background: linear-gradient(315deg, #e8ffda 0%, #ff9ec5 100%);
+        }
+        .navbar .brand {
+            font-family: 'Bitcount Grid Double', cursive;
+            font-size: 2.0rem;
+            color: #fff;
+            text-shadow: 1px 1px 0 #ff69b4, -1px -1px 0 #ff69b4, 1px -1px 0 #ff69b4, -1px 1px 0 #ff69b4;
+        }
+        .navbar .fa-heart {
+            color: #ff69b4;
+        }
+        .navbar .nav-link {
+            font-family: 'Bitcount Grid Double', sans-serif;
+            color: #fff; 
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 0 #ff9ed3, -1px -1px 0 #ff9ed3, 1px -1px 0 #ff9ed3, -1px 1px 0 #ff9ed3;
+            transition:all 0.3s ease;
+        }
+        .navbar .nav-link.active { 
+            color: #ff9ed3; 
+            text-shadow: 1px 1px 0 #ffffff, -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff;
+        }
+        .navbar .nav-link.dropdown-toggle[aria-expanded="true"] { /*เมนูที่ถูกเลือก */
+            color: #ff9ed3; 
+            text-shadow: 1px 1px 0 #ffffff, -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff; /* ขอบตัวอักษรสีขาว */
+        }
+        .navbar .nav-link:hover {
+            color: #e43394 !important;
+            text-shadow: 1px 1px 0 #ffffff, -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff;
+            transform: translateY(-2px);
+        }
+        .hero-section {
+            padding: 0;
+            margin: 0;
+        }
+        .hero-image-container {
+            height: 500px;
+            overflow: hidden;
+        }
+        .hero-image-container img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+        .carousel-item img {
+            height: 500px;
+            border-radius: 10px;
+            border: 2px solid #ff9ed3;
+            object-fit:inherit;
+        }
+        .carousel-caption {
+            background-color: rgba(255, 238, 253, 0.5); /* พื้นหลัง*/
+            border-radius: 10px;
+        }
+
+        .custom-caption-text {
+            font-family: 'Bitcount Grid Double', cursive;
+            font-size: 1.3rem;
+            color: #ff9ed3;
+            text-shadow: 1px 1px 0 #ffffff, -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff;
+        }
+        .gallery-title {
+            font-family: 'Bitcount Grid Double', cursive;
+            font-size: 2.0rem;
+            color: #fff;
+            text-shadow: 1px 1px 0 #ff69b4, -1px -1px 0 #ff69b4, 1px -1px 0 #ff69b4, -1px 1px 0 #ff69b4;
+        }
+        .gallery-card {
+            border: none;
+            background-color: #fdeef5;
+            box-shadow: 0 0 0 2px #ff69b4;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 0 4px #ff69b4;
+            /*box-shadow: 0 0 0 2px #ffffff,  /* เส้นขอบเส้นที่ 1*/
+            /*0 0 0 6px #ff69b4; /* เส้นขอบเส้นที่ 2 */
+        }
+        .gallery-card .card-img-top {
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            height: 200px;
+            object-fit: cover;
+        }
+        .gallery-card .card-body {
+            font-family: 'Patrick Hand', cursive;
+        }
+        .gallery-card .card-title {
+            font-family: 'Bitcount Grid Double', cursive;
+            color: #ff9ed3; 
+            text-shadow: 1px 1px 0 #ffffff, -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff;
+            font-size: 1.5rem;
+        }
+        .gallery-card .card-text {
+            color: #555;
+        }
+        
+        .btn-custom {
+            color: #fff;
+            background: linear-gradient(45deg, #ff69b4, #ff9ec5); /* ไล่สีชมพูอ่อน */
+            border: none;
+            border-radius: 50px; /* ทำให้ปุ่มมน */
+            padding: 10px 20px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            transform: translateY(-2px); /* ปุ่มขยับขึ้นเล็กน้อย */
+            box-shadow: 0 6px 10px rgba(156, 105, 105, 0.2);
+        }
+        .btn-custom i {
+            margin-right: 8px; /* เว้นช่องว่างระหว่างไอคอนกับข้อความ */
+        }
+        
+        /* ปุ่มขอบ Gradient */
+        .btn-gradient-stroke {
+            /* border-radius, border-style, background ซ้อนกัน */
+            border-radius: 50px; /* ย้ำให้ขอบโค้งเหมือนเดิม */
+            border: 2px solid transparent; /* ใช้ border โปร่งใส */
+            
+            /* New Gradient Stroke Style:
+            1. ชั้นบน (Foreground): พื้นหลังสีชมพูเดิม (ต้องอยู่หน้าสุดเพื่อคลุมตรงกลาง)
+            2. ชั้นล่าง (Background): Gradient ขาว/เหลือง/ชมพู (จะโผล่มาเป็นขอบ)
+            */
+            background-image: 
+                linear-gradient(45deg, #ff69b4, #ff9ec5), /* <--- สลับมาอยู่หน้า (Foreground) */
+                linear-gradient(to right, #ffffff, #ffe4b5, #ff69b4); /* <--- สลับไปอยู่หลัง (Background) */
+            
+            /* กำหนดให้พื้นหลังทั้งสองเริ่มต้นที่ขอบ */
+            background-origin: border-box, border-box; 
+            
+            /* Clipping: 
+            1. ชั้นบน (สีชมพู): ถูกคลิปที่ Padding Box (เหลือขอบ 2px)
+            2. ชั้นล่าง (Gradient ขอบ): ถูกคลิปที่ Border Box (เต็มพื้นที่)
+            */
+            background-clip: padding-box, border-box; /* <--- แก้ไขแล้ว */
+        }
+        .quote-section {
+            padding: 0;
+        }
+        .quote-card {
+            background-color: #ff9ec5;
+            border: 2px solid #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            min-height: 200px; /* เพิ่มบรรทัดนี้เพื่อกำหนดความสูงขั้นต่ำ */
+        }
+        .quote-card .card-header {
+            background-color: rgba(255, 238, 253, 0.5); /* พื้นหลัง*/
+            color: #fff;
+            font-family: 'Bitcount Grid Double', cursive;
+            font-size: 2.0rem;
+            color: #fff;
+            text-shadow: 1px 1px 0 #ff69b4, -1px -1px 0 #ff69b4, 1px -1px 0 #ff69b4, -1px 1px 0 #ff69b4;
+        }
+        .quote-card .card-body {
+            padding-top: 0;
+        }
+        .blockquote {
+            font-family: 'DM Serif Text', serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        .blockquote-footer {
+            font-family: 'DM Serif Text', serif;
+            font-size: 1.2rem;
+            color: #964B00;
+        }
+        .blockquote-footer cite {
+            font-style: normal;
+            font-size: 1.2rem;
+        }
+        .blockquote-footer a {
+            color: inherit; /* ทำให้สีข้อความเหมือนกับแท็กแม่ */
+            text-decoration: none; /* ลบขีดเส้นใต้ออก */
+        }
+        .footer-custom {
+            background: linear-gradient(315deg, #e8ffda 0%, #ff9ec5 100%);
+            color: #ffffff;
+            padding: 3rem 0;
+        }
+        .footer-custom a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-custom a:hover {
+            color: #ffe4e1; /* สีชมพูอ่อนขึ้นเมื่อนำเมาส์ไปชี้ */
+        }
+        .footer-title {
+            font-family: 'Bitcount Grid Double', sans-serif;
+            font-size: 1.75rem;
+        }
+        .footer-sub-title {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.25rem;
+        }
+        .footer-text {
+            font-family: 'Patrick Hand', cursive;
+        }
+        .social-icons a {
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100"> <!-- ทำให้ footer อยู่ด้านล่างสุดของหน้า d-flex=กล่องยืด  flexcolumn=เรียงกันแแนวตั้ง minvh100=สูงอย่างน้อย100%ของหน้า-->
+<!-- navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-heart me-2"></i>
+                <span class="brand">BAMBY's Diary</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+    
+                    <li class="nav-item">
+                        <a class="nav-link <%= (locals.currentPage && currentPage === 'home') ? 'active' : '' %>" aria-current="page" href="/">Home</a>
+                    </li>
+                
+                    <% if (session && session.loggedin) { %>
+                        <li class="nav-item">
+                            <a class="nav-link <%= (locals.currentPage && currentPage === 'blog') ? 'active' : '' %>" href="/messages">Blog</a>
+                        </li>
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownUser" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Hi, <%= session.fullname %>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownUser">
+                                <li><a class="dropdown-item" href="/logout">Logout</a></li>
+                            </ul>
+                        </li>
+                
+                    <% } else { %>
+                        <li class="nav-item">
+                            <a class="nav-link <%= (locals.currentPage && currentPage === 'login') ? 'active' : '' %>" href="/login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link <%= (locals.currentPage && currentPage === 'register') ? 'active' : '' %>" href="/register">Register</a>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 40px; padding-bottom: 40px;">
+    
+        <h1 class="text-center gallery-title mb-5">
+            <i class="fas fa-envelope"></i>
+            Fan's message to Bamby
+        </h1>
+    
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+    
+                <% if (messages && messages.length > 0) { %>
+                    <% messages.forEach(function(msg) { %>
+                        
+                        <div class="card quote-card mb-4"> 
+                            
+                            <div class="card-header">
+                                From: <%= msg.fullname %>
+                            </div>
+                            
+                            <div class="card-body">
+                                <figure>
+                                    <blockquote class="blockquote">
+                                        <p><%= msg.message %></p>
+                                    </blockquote>
+                                    
+                                    <figcaption class="blockquote-footer">
+                                        <cite style="color: #ffd7eb; font-size: 1rem;">
+                                            Sent: <%= new Date(msg.sent_at).toLocaleString('th-TH') %>
+                                        </cite>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                
+                    <% }); %>
+                <% } else { %>
+                    <div class="card gallery-card h-100 mb-4">
+                        <div class="card-body text-center">
+                            <p style="font-family: 'Patrick Hand', cursive; font-size: 1.5rem; color: #555;">
+                                No messages yet...
+                            </p>
+                        </div>
+                    </div>
+                <% } %>
+    
+            </div>
+        </div>
+    </div>
+
+<!-- Footer -->
+<footer class="footer-custom mt-auto">  <!-- mt-auto = ดัน footer ลงด้านล่างสุด -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h5 class="mb-3 footer-title">
+                    <i class="fas fa-heart me-2"></i>
+                    Bamby's Diary
+                </h5>
+                <p class="mb-0 footer-text">
+                    PLAVE DIGITAL SINGLE
+                    <br>‘숨바꼭질 (Hide and Seek)’
+                </p>
+            </div>
+            <div class="col-lg-6 text-lg-end">
+                <h6 class="mb-2 footer-sub-title">PLAVE's official Account</h6>
+                <div class="mt-3 social-icons">
+                    <a href="https://x.com/plave_official" class="me-3">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://instagram.com/plave_official" class="me-3">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://youtube.com/@plave_official?si=ZT-U7ESk-tgbcw4H" class="me-3">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+        <div class="text-center">
+            <small class="footer-text">&copy; Bamby's Diary.</small>
+        </div>
+    </div>
+</footer>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
